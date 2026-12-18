@@ -1,4 +1,5 @@
-{% set version = "2026.8" %}
+{% set version = "2026.9" %}
+{% set python_min = "3.11" %}
 
 package:
   name: skala
@@ -6,7 +7,7 @@ package:
 
 source:
   url: https://github.com/microsoft/skala/archive/v{{ version }}.tar.gz
-  sha256: 08a2de5021756f76fdb6f56a98f4147a239972776da23bf0204daf6ec4476b79
+  sha256: e9282b09def32916cf58320e5c6194cab73f9d92226ccdd27e5624080bf48a87
 
 build:
   number: 0
@@ -20,36 +21,46 @@ requirements:
     - setuptools
   run:
     - ase
-    - azure-core
-    - azure-identity
-    - dftd3-python
+    # The noarch package selects pyscf-dispersion on Linux and dftd3 on macOS.
+    - dftd3-python >=1.2.1,<1.3
     - e3nn
     - huggingface_hub
     - numpy
     - opt_einsum_fx
-    - pyscf >=2.8,<2.14
+    - pyscf >=2.11,<2.15
+    - pyscf-dispersion >=1.5
     - python >={{ python_min }}
-    - pytorch
-    - qcelemental
+    - pytorch >=2.9
 
 test:
   imports:
     - skala
     - skala.ase
-    - skala.foundry
+    - skala.benchmark.report
+    - skala.benchmark.schema.measurements
+    - skala.dispersion
     - skala.functional
     - skala.pyscf
   commands:
     - pip check
+    - python -c "from skala.benchmark.report.generate import _TEMPLATES; _TEMPLATES.get_template('index.html')"
   requires:
+    - jinja2
+    - markdown-it-py
+    - pandas
     - pip
+    - pyarrow
     - python {{ python_min }}
+    - pyyaml
 
 about:
   home: https://aka.ms/dft
   dev_url: https://github.com/microsoft/skala
   doc_url: https://microsoft.github.io/skala
   summary: Skala Exchange Correlation Functional
+  description: |
+    The timing benchmark and report generator are optional. To use them, run
+    `conda install -c conda-forge jinja2 markdown-it-py pandas pyarrow pyyaml`.
   license: MIT
   license_file:
     - NOTICE.md
@@ -58,3 +69,4 @@ about:
 extra:
   recipe-maintainers:
     - awvwgk
+    - jenswehner
