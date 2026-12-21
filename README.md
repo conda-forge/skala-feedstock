@@ -13,10 +13,6 @@ Development: https://github.com/microsoft/skala
 
 Documentation: https://microsoft.github.io/skala
 
-The timing benchmark and report generator are optional. To use them, run
-`conda install -c conda-forge jinja2 markdown-it-py pandas pyarrow pyyaml`.
-
-
 Current build status
 ====================
 
