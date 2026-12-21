@@ -1,4 +1,4 @@
-{% set version = "2026.9" %}
+{% set version = "2026.10" %}
 {% set python_min = "3.11" %}
 
 package:
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://github.com/microsoft/skala/archive/v{{ version }}.tar.gz
-  sha256: e9282b09def32916cf58320e5c6194cab73f9d92226ccdd27e5624080bf48a87
+  sha256: 69053a4db766ab97000041d9f20afbd8904146d26bf87e80862dd9036f28f86c
 
 build:
   number: 0
